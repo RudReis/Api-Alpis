@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rastreie sua encomenda</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/track.css" />
+  </head>
+  <body>
+    <div class="background-ornaments" aria-hidden="true">
+      <span class="orb orb-one"></span>
+      <span class="orb orb-two"></span>
+      <span class="orb orb-three"></span>
+    </div>
+    <main class="layout">
+      <header class="hero">
+        <p class="hero__eyebrow">Monitoramento inteligente</p>
+        <h1 class="hero__title">Rastreie sua encomenda</h1>
+        <p class="hero__subtitle">
+          Consulte instantaneamente o status da sua entrega digitando o código
+          de rastreio abaixo. Nós buscamos as informações diretamente na API do
+          ZeroBot.
+        </p>
+      </header>
+
+      <form class="tracking-form" id="tracking-form" novalidate>
+        <label class="tracking-form__label" for="tracking-code">
+          Código de rastreio
+        </label>
+        <div class="tracking-form__controls">
+          <input
+            id="tracking-code"
+            name="tracking-code"
+            class="tracking-form__input"
+            placeholder="Ex.: LX123456789BR"
+            autocomplete="off"
+            required
+            aria-required="true"
+          />
+          <button type="submit" class="tracking-form__button">
+            Consultar
+          </button>
+        </div>
+        <p class="tracking-form__hint">
+          Aceitamos códigos nacionais e internacionais. O resultado será exibido
+          em segundos.
+        </p>
+        <p class="tracking-form__feedback" id="form-feedback" role="alert"></p>
+      </form>
+
+      <section class="status-card hidden" id="status-card" aria-live="polite">
+        <div class="status-card__header">
+          <span class="status-badge" id="status-badge">Status desconhecido</span>
+          <p class="status-card__code" id="status-code"></p>
+        </div>
+        <p class="status-card__message" id="status-message"></p>
+        <div class="summary-grid" id="summary-grid"></div>
+      </section>
+
+      <section class="timeline hidden" id="timeline">
+        <h2 class="timeline__title">Linha do tempo</h2>
+        <div class="timeline__list" id="timeline-items"></div>
+      </section>
+
+      <section class="raw-data hidden" id="raw-data">
+        <header class="raw-data__header">
+          <h2 class="raw-data__title">Dados completos</h2>
+          <button class="raw-data__toggle" id="raw-data-toggle" type="button">
+            Copiar JSON
+          </button>
+        </header>
+        <pre class="raw-data__content" id="raw-data-content"></pre>
+      </section>
+    </main>
+
+    <template id="timeline-item-template">
+      <article class="timeline-item">
+        <div class="timeline-item__marker"></div>
+        <div class="timeline-item__content">
+          <header class="timeline-item__header">
+            <h3 class="timeline-item__status"></h3>
+            <p class="timeline-item__date"></p>
+          </header>
+          <p class="timeline-item__description"></p>
+          <p class="timeline-item__location"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/js/track.js" type="module"></script>
+  </body>
+</html>
